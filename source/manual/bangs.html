@@ -61,8 +61,8 @@ title: 'Bangs'
 <li><code>!Skin:Edit Config File</code>: see <a href="#EditSkin">!EditSkin</a>.</li>
 </ul>
 <p>For bangs that act on a loaded skin, the <code>!Skin:</code> prefix also allows the skin target to come first. For example, <code>[!Skin:Move "illustro\Clock" 100 200]</code> is the target-first form of <code>[!Move 100 200 "illustro\Clock"]</code>. Use <code>Group=GroupName</code> as the target to act on all loaded skins in that group, such as <code>[!Skin:Hide "Group=Widgets"]</code>.</p>
-<p>This target-first form applies to skin bangs, not application-wide bangs such as <code>!Quit</code>. Use the exact spelling <code>Skin:</code> for the target-first prefix. The named aliases above have their own argument rules.</p>
-<p>See <a href="!groups/#Selectors">Matching groups</a> to target several groups at once. Use the exact spelling <code>Group=</code> for the selector prefix.</p>
+<p>This target-first form applies to skin bangs, not application-wide bangs such as <code>!Quit</code>. The named aliases above have their own argument rules.</p>
+<p>See <a href="!groups/#Selectors">Matching groups</a> to target several groups at once. In builds after RC3, the <code>Skin:</code> and <code>Group=</code> prefixes are case-insensitive. For example, <code>[!skin:hide "group=Widgets"]</code> and <code>[!Skin:Hide "Group=Widgets"]</code> have the same effect. For compatibility with RC3 and earlier builds, use the second form.</p>
 <h3 id="SectionNamespaces">Meter and measure namespaces</h3>
 <p id="SectionBangNumbers">Numeric arguments in these bangs also accept <a href="!formulas/">formulas</a>, such as <code>(2 * 5)</code>. For integer arguments, Rainmeter drops the fractional part. A leading <code>+</code> or <code>-</code> changes the current value only where the command supports relative values.</p>
 <p>See the corresponding reference page for the arguments of these namespaces:</p>
