@@ -54,7 +54,7 @@
   --color-syntax-change: #0086b3;
   --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .05);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .05);
-  --nav-wordmark: url("../img/rainmeter-logo-light.svg?v=2");
+  --nav-wordmark: url("https://www.rainmeter.net/img/rainmeter-logo-light.svg?v=2");
 }
 
 :root[data-theme="dark"] {
@@ -102,7 +102,7 @@
   --color-syntax-change: rgba(0, 129, 200, .28);
   --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .22);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .35);
-  --nav-wordmark: url("../img/rainmeter-logo.svg?v=2");
+  --nav-wordmark: url("https://www.rainmeter.net/img/rainmeter-logo.svg?v=2");
 }
 
 html {
