@@ -8,6 +8,24 @@ title: 'Version History'
 
 <h2 id="5.0">Rainmeter 5.0</h2><hr />
 
+<h3 id="r5377">December 13, 2026 - 5.0.0 Release Candidate 3 - Revision 5377</h3>
+<p>Changes since Release Candidate 2</p>
+<ul>
+	<li><span class="badge badge-fixed">Fixed</span><b>Group dragging:</b> Selected skins keep their relative spacing when you drag them between monitors with different display scaling.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Small skins:</b> The zoom handles now leave room in the center of small selected skins for dragging.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Manage:</b> Changing the default zoom or toggling <b>Force</b> immediately updates the selected skin’s Zoom value and controls.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin position:</b> Manage keeps the X or Y coordinate you type while you edit it. When you leave the field, it shows the actual position after snapping and screen limits are applied.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Scrolling:</b> The mouse wheel keeps working when you move the pointer from one skin to another.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Containers:</b> Rainmeter now applies Container masks at display resolution to keep edges sharp at fractional display scales.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Dialog menus:</b> When a button spans two monitors, its menu opens on the monitor containing most of the button.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin Packager:</b> File dialogs now use the Windows theme to prevent problems with drawing, navigation and file selection.</li>
+	<li><span class="badge badge-changed">Changed</span><b>Skin Installer:</b> The component list and the option to load skins are hidden while installation is in progress.</li>
+	<li><span class="badge badge-added">Added</span><b>Plugin API:</b> Version 3 lets plugins read a skin’s Z-position with <code>RmGetSkinZPos</code> in C++ or <code>GetSkinZPos</code> in C# and receive notifications when it changes.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Plugins:</b> Rainmeter reserves <code>HandleSkinSettingChange</code> for notifications so skins cannot call it as a custom plugin function.</li>
+	<li><span class="badge badge-changed">Changed</span><b>Translations:</b> Updated the Arabic, French, Thai and Turkish translations.</li>
+</ul>
+
+<h3>Rainmeter 5.0 overview</h3>
 <ul>
 	<li><span class="badge badge-changed">Changed</span><b>System requirements:</b> Rainmeter requires 64-bit Windows 10 version 1903 or later, or Windows 11. Support for 32-bit Windows and older Windows versions has been removed.</li>
 	<li><span class="badge badge-changed">Changed</span><b>Installer:</b> Improved rendering on high-DPI displays, updated the artwork, and included the version on the welcome page. Portable installations remember the chosen installation folder and preserve an existing Rainmeter.ini.</li>
