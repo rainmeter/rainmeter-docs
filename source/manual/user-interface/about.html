@@ -4,6 +4,18 @@ permalink: manual/user-interface/about/
 title: 'About'
 ---
 
+<!-- Rainmeter 5.0.0.5385 opens Debug help using the former About tab URLs. -->
+<script>
+(function() {
+	var tab = window.location.hash;
+	if (tab === '#DisplaysTab') tab = '#DisplayTab';
+	if (['#LogTab', '#SkinsTab', '#DisplayTab', '#NetworkTab', '#PluginsTab'].includes(tab)) {
+		window.location.replace('/manual/user-interface/debug/' + window.location.search + tab);
+	}
+})();
+</script>
+<p>Looking for the log, skins, display, network or plugins tabs? Open <a href="!user-interface/debug/">Debug</a>.</p>
+
 <h2 id="VersionTab">Version Information</h2>
 
 <div class="exampleprev">

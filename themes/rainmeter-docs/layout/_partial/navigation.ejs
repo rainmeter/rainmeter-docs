@@ -1,6 +1,6 @@
 <header id="navbar" class="site-header-band">
     <div class="site-container site-header">
-        <a class="site-brand" href="<%= config.url %>" aria-label="Rainmeter Documentation home"></a>
+        <a class="site-brand" href="/" aria-label="Rainmeter Documentation home"></a>
         <nav aria-label="Main navigation">
             <% for (const label in theme.menu) {
                 const item = theme.menu[label];
@@ -10,5 +10,8 @@
                     <% if (current) { %>aria-current="<%= current %>"<% } %>><%= label %></a>
             <% } %>
         </nav>
+    </div>
+    <div class="site-container text-right small pb-2">
+        Using Rainmeter 4.5? <a href="https://docs-v4.rainmeter.net/">View the 4.5 documentation</a>
     </div>
 </header>
