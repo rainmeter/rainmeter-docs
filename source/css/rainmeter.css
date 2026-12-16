@@ -351,11 +351,12 @@ blockquote {
 }
 .site-brand {
   width: min(230px, 100%);
-  aspect-ratio: 297 / 80;
+  height: 62px;
   background: var(--nav-wordmark) left center / contain no-repeat;
 }
 .site-header nav {
   display: flex;
+  line-height: 1.65;
   gap: 32px;
 }
 .site-header nav a {
