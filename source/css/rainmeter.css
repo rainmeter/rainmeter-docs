@@ -117,7 +117,7 @@ p, ul, ol, dl, figure, blockquote {
 :is(ul, ol) :is(ul, ol) { margin-bottom: 0; }
 dt, strong { font-weight: 700; }
 dd { margin: 0 0 .5rem; }
-small { font-size: 80%; }
+small { font-size: 80%; font-weight: 400; }
 hr {
   margin: 1rem 0;
   border: 0;
@@ -630,6 +630,11 @@ blockquote {
   right: 15px;
   cursor: pointer;
 }
+@media (max-width: 990px) {
+  #search-form {
+    margin-top: 3rem;
+  }
+}
 #search-form .form-control {
   display: block;
   width: 100%;
@@ -869,8 +874,8 @@ pre code {
   .docs-content {
     margin-top: 0;
   }
-  .docs-nav > #category {
-    margin-top: 0;
+  #search-form {
+    padding-top: 4px;
   }
 }
 :root[data-theme="dark"] hr {
