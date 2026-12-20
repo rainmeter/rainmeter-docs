@@ -781,6 +781,46 @@ html:has(#image-preview[open]) {
 .exampleprev.float-right {
   margin-left: 1.5rem;
 }
+.illustrated {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.illustrated:has(> div > h2:first-child) {
+  padding-top: 1.2rem;
+}
+.illustrated:has(> div > h3:first-child) {
+  padding-top: .6rem;
+}
+.illustrated > div > :is(h2, h3):first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+.illustrated > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.illustrated > div:first-child > :last-child {
+  margin-bottom: 0;
+}
+.illustrated > .exampleprev {
+  margin: 0;
+}
+@media (min-width: 991px) {
+  .illustrated {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+  .illustrated > div:first-child {
+    flex: 1;
+  }
+  .illustrated > .exampleprev {
+    flex: none;
+    max-width: 35%;
+  }
+}
 .exampleprev * {
   margin: 0;
   padding: 0;
@@ -816,6 +856,9 @@ html:has(#image-preview[open]) {
   }
   .exampleprev.thumbnail {
     max-width: 33%;
+  }
+  .exampleprev.float-right {
+    max-width: min(28%, 16rem);
   }
 }
 /*
