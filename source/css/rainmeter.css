@@ -741,6 +741,19 @@ html:has(#image-preview[open]) {
 #image-preview::backdrop {
   background: rgb(0 0 0 / 85%);
 }
+@media (prefers-reduced-motion: no-preference) {
+  #image-preview, #image-preview::backdrop {
+    transition: opacity 150ms ease;
+  }
+  #image-preview.closing, #image-preview.closing::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    #image-preview[open], #image-preview[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
 #image-preview img {
   display: block;
   max-width: 95vw;

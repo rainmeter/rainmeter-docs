@@ -210,11 +210,24 @@ if (preview && preview.showModal) {
 		});
 	});
 
+	async function closePreview() {
+		if (preview.classList.contains('closing')) return;
+		preview.classList.add('closing');
+		await Promise.allSettled(preview.getAnimations().map(animation => animation.finished));
+		preview.close();
+		preview.classList.remove('closing');
+	}
+
+	preview.addEventListener('cancel', (event) => {
+		event.preventDefault();
+		closePreview();
+	});
 	preview.addEventListener('click', (event) => {
+		if (preview.classList.contains('closing')) return;
 		if (event.target === image) {
 			preview.classList.toggle('zoomed');
 		} else {
-			preview.close();
+			closePreview();
 		}
 	});
 	preview.addEventListener('close', () => {
