@@ -235,11 +235,7 @@ blockquote {
   font-family: Arial, sans-serif;
 }
 @media (min-width: 991px) {
-  #content {
-    margin-top: 1rem;
-  }
   #content.error404 {
-    margin-top: 0;
     margin-bottom: 0;
   }
 }
@@ -338,7 +334,24 @@ blockquote {
 
 #content.docs-landing {
   margin-block-end: 0;
-  padding-block-end: 80px;
+  /* The card border starts above the visible text of a page title. */
+  padding-block: 8px 80px;
+}
+#content.docs-landing > .site-container,
+#nav-button + .site-container {
+  padding-block-start: 48px;
+}
+@media (max-width: 1000px) {
+  #content.docs-landing > .site-container,
+  #nav-button + .site-container {
+    padding-block-start: 40px;
+  }
+}
+@media (max-width: 700px) {
+  #content.docs-landing > .site-container,
+  #nav-button + .site-container {
+    padding-block-start: 28px;
+  }
 }
 
 /* Navbar */
@@ -748,11 +761,18 @@ pre code {
 /* Documentation option block */
 
 .docs-content {
-  margin-top: 4.5rem;
+  /* Reserve space for the mobile navigation bar. */
+  margin-top: 3.5rem;
   padding-block-end: 40px;
+}
+.docs-content > .page-title {
+  margin-top: 0;
 }
 @media (min-width: 991px) {
   .docs-content {
+    margin-top: 0;
+  }
+  .docs-nav > #category {
     margin-top: 0;
   }
 }
