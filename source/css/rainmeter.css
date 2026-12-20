@@ -592,7 +592,9 @@ blockquote {
   }
 }
 .docs-nav h4, .docs-nav h4 a {
-  color: var(--color-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
 }
 .docs-nav-block {
   padding-left: 0;
@@ -602,31 +604,28 @@ blockquote {
 }
 .docs-nav-block .active {
   font-weight: 600;
-  position: relative;
-  left: -1px;
+  margin-left: -3px;
   color: var(--color-link);
   border-left: 3px solid var(--color-link);
 }
 .docs-nav-block .expander {
   position: absolute;
-  top: 0rem;
+  top: 0;
   left: 0;
-  float: left;
-  width: 2.5rem;
-  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: calc(1lh + .3rem);
   cursor: pointer;
   color: var(--color-text-muted);
 }
 .docs-nav-block .expander::before {
   content: "";
-  position: absolute;
-  top: .5rem;
-  left: 1.3rem;
-  width: .5rem;
-  height: .5rem;
+  width: .425rem;
+  height: .425rem;
   border: solid currentColor;
   border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
+  transform: translateY(-1px) rotate(45deg);
 }
 .docs-nav-block .expander.open::before {
   transform: rotate(-45deg);
@@ -638,9 +637,8 @@ blockquote {
   display: block;
   padding-top: .15rem;
   padding-bottom: .15rem;
-  padding-left: 2.5rem;
+  padding-left: 1.5rem;
   color: var(--color-text-muted);
-  border-left: 1px solid var(--color-border-soft);
 }
 .docs-nav-block li {
   position: relative;
@@ -650,10 +648,10 @@ blockquote {
   padding: 0;
 }
 .docs-nav-block ul a {
-  padding-left: 4rem;
+  padding-left: 3rem;
 }
 .docs-nav-block ul li>ul a {
-  padding-left: 5rem;
+  padding-left: 4rem;
 }
 .docs-nav-block ul li .expander {
   left: 1.5rem;
@@ -677,19 +675,20 @@ blockquote {
   display: block;
   width: 100%;
   padding: .5rem .75rem;
-  font-size: 1rem;
+  font-size: inherit;
   line-height: 1.25;
   border: 1px solid;
   border-radius: .25rem;
   color: var(--color-text);
   background-color: var(--color-search-bg);
-  border-color: var(--color-border);
+  border-color: var(--color-docs-border);
 }
 #search-form .form-control:focus {
   color: var(--color-text);
   background-color: var(--color-search-bg);
-  border-color: var(--color-link);
-  box-shadow: 0 0 0 .2rem rgba(139, 189, 255, .25);
+  border-color: color-mix(in srgb, var(--color-link) 65%, var(--color-docs-border));
+  outline: 2px solid color-mix(in srgb, var(--color-link) 15%, transparent);
+  outline-offset: 0;
 }
 #search-form .form-control::placeholder {
   color: var(--color-text-muted);
@@ -1018,7 +1017,7 @@ pre code {
   word-spacing: .05em;
 }
 .docs-content dt + dd {
-  border: 1px solid var(--option-bg);
+  border: 1px solid color-mix(in srgb, var(--option-bg) 25%, transparent);
   border-top: 0;
   border-radius: 0 0 3px 3px;
 }
