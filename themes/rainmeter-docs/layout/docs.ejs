@@ -24,12 +24,14 @@
 <!-- Include navbar -->
 <%- partial('_partial/navigation') %>
 <div id="content">
-    <div id="nav-button" class="docs-nav-button">
-      <div class="site-container">
-      <svg onclick="openNavMenu()" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-      <a onclick="openNavMenu()">Open navigation</a>
+  <div id="nav-button" class="docs-nav-button">
+    <div class="site-container">
+      <button type="button" aria-controls="menu" aria-expanded="false">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        Open navigation
+      </button>
+    </div>
   </div>
-</div>
 
   <div class="site-container">
     <div class="docs-layout">

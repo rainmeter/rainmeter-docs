@@ -55,7 +55,7 @@
   --color-syntax-deletion: #fdd;
   --color-syntax-addition: #dfd;
   --color-syntax-change: #0086b3;
-  --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .05);
+  --shadow-nav: 6px 0 20px rgb(16 35 52 / 20%);
   --nav-wordmark: url("https://www.rainmeter.net/img/rainmeter-logo-light.svg?v=2");
 }
 
@@ -106,7 +106,7 @@
   --color-syntax-deletion: rgba(242, 37, 14, .22);
   --color-syntax-addition: rgba(56, 181, 93, .22);
   --color-syntax-change: rgba(0, 129, 200, .28);
-  --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .35);
+  --shadow-nav: 6px 0 20px rgb(0 0 0 / 60%);
   --nav-wordmark: url("https://www.rainmeter.net/img/rainmeter-logo.svg?v=2");
 }
 
@@ -470,6 +470,10 @@ blockquote {
 }
 @media (min-width: 991px) {
   .docs-layout { grid-template-columns: 1fr 3fr; }
+  .docs-layout > .docs-nav {
+    max-width: 18rem;
+    margin-inline-end: 17px;
+  }
   .landing-layout { grid-template-columns: 2fr 1fr; }
 }
 .site-header-band {
@@ -553,29 +557,38 @@ blockquote {
 .docs-nav {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: .92rem;
-  position: fixed;
-  z-index: 2;
-  top: env(safe-area-inset-top);
-  left: -20rem;
-  overflow-x: hidden;
-  overflow-y: scroll;
-  width: 20rem;
-  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  transform: translateZ(0);
-  background-color: var(--color-page);
-  box-shadow: var(--shadow-nav);
-  backface-visibility: hidden;
+  position: relative;
 }
-@media (min-width: 991px) {
+@media (width < 991px) {
   .docs-nav {
-    position: relative;
-    z-index: initial;
+    position: fixed;
+    z-index: 5;
+    top: env(safe-area-inset-top);
     left: 0;
-    display: block;
-    overflow-y: visible;
-    width: 100%;
-    height: 100%;
-    box-shadow: none;
+    width: min(18rem, 90vw);
+    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding-left: max(15px, env(safe-area-inset-left));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    background-color: var(--color-page);
+    box-shadow: var(--shadow-nav);
+    visibility: hidden;
+    transform: translateX(-100%);
+  }
+  .docs-nav.is-open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .docs-nav {
+      transition: transform .2s ease, visibility 0s .2s;
+    }
+    .docs-nav.is-open {
+      transition-delay: 0s;
+    }
+  }
+  #search-form {
+    margin-top: 3rem;
   }
 }
 .docs-nav h4, .docs-nav h4 a {
@@ -645,16 +658,20 @@ blockquote {
 .docs-nav-block ul li .expander {
   left: 1.5rem;
 }
+.docs-nav-button button, .docs-nav .closeButton {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
 .docs-nav .closeButton {
   position: absolute;
-  top: 13.5px;
-  right: 15px;
-  cursor: pointer;
-}
-@media (max-width: 990px) {
-  #search-form {
-    margin-top: 3rem;
-  }
+  top: 2px;
+  right: 5px;
+  padding: 10px;
 }
 #search-form .form-control {
   display: block;
@@ -687,17 +704,11 @@ blockquote {
   background-color: var(--color-surface-alt);
   box-shadow: 0 2px 3px 0 rgba(0, 0, 0, .1);
 }
-.docs-nav-button svg {
-  display: block;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  cursor: pointer;
+.docs-nav-button button {
+  min-height: 3.5rem;
 }
-.docs-nav-button a {
-  margin-left: 1rem;
-  cursor: pointer;
+.docs-nav-button button:hover {
+  color: var(--color-heading);
 }
 #panel {
   display: flex;

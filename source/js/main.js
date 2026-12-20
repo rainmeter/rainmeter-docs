@@ -222,3 +222,57 @@ if (preview && preview.showModal) {
 		image.removeAttribute('src');
 	});
 }
+
+// Mobile docs navigation.
+const menu = document.getElementById('menu');
+if (menu) {
+	const desktop = window.matchMedia('(min-width: 991px)');
+	const opener = document.querySelector('#nav-button button');
+	const close = menu.querySelector('.closeButton');
+
+	function setOpen(open) {
+		menu.classList.toggle('is-open', open);
+		opener.setAttribute('aria-expanded', String(open));
+		if (open) {
+			close.focus({ preventScroll: true });
+		} else if (!desktop.matches && menu.contains(document.activeElement)) {
+			opener.focus({ preventScroll: true });
+		}
+	}
+
+	opener.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+	close.addEventListener('click', () => setOpen(false));
+	desktop.addEventListener('change', () => setOpen(false));
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+			setOpen(false);
+		}
+	});
+	document.addEventListener('click', (event) => {
+		if (!menu.classList.contains('is-open') || opener.contains(event.target)) return;
+		if (!menu.contains(event.target) || event.target.closest('a[href]')) {
+			setOpen(false);
+		}
+	});
+
+	// Only start an opening swipe near the left edge. Leave vertical scrolling alone.
+	let start;
+	document.addEventListener('touchstart', (event) => {
+		start = null;
+		if (desktop.matches || event.touches.length !== 1 || document.querySelector('dialog[open]')) return;
+		const touch = event.touches[0];
+		if (touch.clientX <= 32 || menu.contains(event.target)) {
+			start = touch;
+		}
+	}, { passive: true });
+	document.addEventListener('touchend', (event) => {
+		if (!start || desktop.matches) return;
+		const end = event.changedTouches[0];
+		const dx = end.clientX - start.clientX;
+		const dy = end.clientY - start.clientY;
+		start = null;
+		if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 2) {
+			setOpen(dx > 0);
+		}
+	});
+}
