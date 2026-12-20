@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<!-- Meta tags for proper character encoding and social media handling  -->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -12,7 +11,6 @@
 	<meta property="og:site_name" content="Rainmeter">
 	<meta property="og:locale" content="en_US" />
 
-	<!-- Page title  -->
 	<title><% if (page.title) { %><%= page.title %> - <% } %>Rainmeter 5.0 Documentation</title>
 
 	<script>
@@ -37,10 +35,8 @@
 </head>
 
 <body>
-
-  <%- body %>
+	<%- body %>
 
 	<script src="/js/main.js?v=<%= asset_hash('/js/main.js') %>"></script>
-
 </body>
 </html>
