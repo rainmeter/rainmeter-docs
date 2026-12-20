@@ -597,6 +597,7 @@ blockquote {
   color: var(--color-text-muted);
 }
 .docs-nav-block {
+  --marker-width: 3px;
   padding-left: 0;
 }
 .docs-nav-block .hide {
@@ -604,14 +605,21 @@ blockquote {
 }
 .docs-nav-block .active {
   font-weight: 600;
-  margin-left: -3px;
+  position: relative;
   color: var(--color-link);
-  border-left: 3px solid var(--color-link);
+}
+.docs-nav-block .active::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(.3rem - 1px);
+  left: 0;
+  width: var(--marker-width);
+  background-color: var(--color-link);
 }
 .docs-nav-block .expander {
   position: absolute;
   top: 0;
-  left: 0;
+  left: var(--marker-width);
   display: grid;
   place-items: center;
   width: 1.5rem;
@@ -637,7 +645,7 @@ blockquote {
   display: block;
   padding-top: .15rem;
   padding-bottom: .15rem;
-  padding-left: 1.5rem;
+  padding-left: calc(var(--marker-width) + 1.5rem);
   color: var(--color-text-muted);
 }
 .docs-nav-block li {
@@ -648,13 +656,13 @@ blockquote {
   padding: 0;
 }
 .docs-nav-block ul a {
-  padding-left: 3rem;
+  padding-left: calc(var(--marker-width) + 3rem);
 }
 .docs-nav-block ul li>ul a {
-  padding-left: 4rem;
+  padding-left: calc(var(--marker-width) + 4rem);
 }
 .docs-nav-block ul li .expander {
-  left: 1.5rem;
+  left: calc(var(--marker-width) + 1.5rem);
 }
 .docs-nav-button button, .docs-nav .closeButton {
   display: flex;
