@@ -13,6 +13,8 @@
   --color-page: #eaf4fd;
   --color-search-bg: var(--color-page);
   --color-surface: #fff;
+  --color-docs-bg: color-mix(in srgb, var(--color-surface) 80%, var(--color-page));
+  --color-docs-border: rgb(195 217 233 / 50%);
   --color-surface-alt: #e8f3fa;
   --color-surface-muted: rgba(0, 0, 0, .03);
   --color-text: #102334;
@@ -53,7 +55,6 @@
   --color-syntax-deletion: #fdd;
   --color-syntax-addition: #dfd;
   --color-syntax-change: #0086b3;
-  --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .05);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .05);
   --nav-wordmark: url("https://www.rainmeter.net/img/rainmeter-logo-light.svg?v=2");
 }
@@ -63,6 +64,8 @@
   --color-page: #071222;
   --color-search-bg: var(--color-page);
   --color-surface: #0d1d33;
+  --color-docs-bg: #081425;
+  --color-docs-border: rgb(154 229 254 / 7%);
   --color-surface-alt: #14283f;
   --color-surface-muted: rgba(255, 255, 255, .03);
   --color-text: var(--color-text-muted);
@@ -103,7 +106,6 @@
   --color-syntax-deletion: rgba(242, 37, 14, .22);
   --color-syntax-addition: rgba(56, 181, 93, .22);
   --color-syntax-change: rgba(0, 129, 200, .28);
-  --shadow-soft: 0 2px 3px 0 rgba(0, 0, 0, .22);
   --shadow-nav: 2px 0 45px 0 rgba(0, 0, 0, .35);
   --nav-wordmark: url("https://www.rainmeter.net/img/rainmeter-logo.svg?v=2");
 }
@@ -862,27 +864,39 @@ pre code {
 
 /* Documentation option block */
 
-.docs-content {
-  /* Reserve space for the mobile navigation bar. */
-  margin-top: 3.5rem;
-  padding-block-end: 40px;
+.docs-layout > .docs-content {
+  /* Let short articles end before the sidebar does. */
+  align-self: start;
+  margin-block: 3.5rem 1rem;
+  margin-inline-end: 15px;
+  --article-padding: clamp(20px, 3vw, 32px);
+  padding: var(--article-padding);
+  padding-top: calc(var(--article-padding) - 4px);
+  background-color: var(--color-docs-bg);
+  border: 1px solid var(--color-docs-border);
+  border-radius: 4px;
+}
+.docs-content > :last-child {
+  margin-bottom: 0;
 }
 .docs-content > .page-title {
   margin-top: 0;
 }
 @media (min-width: 991px) {
-  .docs-content {
+  .docs-layout > .docs-content {
     margin-top: 0;
-  }
-  #search-form {
-    padding-top: 4px;
   }
 }
 :root[data-theme="dark"] hr {
   border-top-color: rgb(234 242 252 / 9%);
 }
+.docs-content dt, .docs-content dt + dd {
+  --option-bg: var(--color-dt-bg);
+}
+.docs-content dt.sub, .docs-content dt.sub + dd {
+  --option-bg: var(--color-dt-sub-bg);
+}
 .docs-content dt.sub {
-  background-color: var(--color-dt-sub-bg);
   color: #fff;
 }
 .docs-content dt {
@@ -895,9 +909,8 @@ pre code {
   width: 100%;
   padding: .25rem .7rem;
   color: var(--color-dt-text);
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
-  background-color: var(--color-dt-bg);
+  border-radius: 6px 6px 0 0;
+  background-color: var(--option-bg);
 }
 .docs-content dd + dt {
   margin-top: 1rem;
@@ -922,8 +935,10 @@ pre code {
   }
 }
 
+.docs-content dt:target, .docs-content dt:target + dd {
+  --option-bg: var(--color-dt-target-bg);
+}
 .docs-content dt:target {
-  background-color: var(--color-dt-target-bg);
   color: var(--color-dt-target-text);
 }
 .docs-content dt code {
@@ -943,15 +958,16 @@ pre code {
   margin-left: .2rem;
 }
 .docs-content dd {
+  background-color: var(--color-docs-bg);
   font-size: 1em;
   line-height: 1.6em;
-  padding: .55rem .7rem;
+  padding: .55rem 1rem;
   word-spacing: .05em;
-  border: 1px solid var(--color-border);
-  border-top: 0 solid transparent;
-  border-bottom-right-radius: 2px;
-  border-bottom-left-radius: 2px;
-  box-shadow: var(--shadow-soft);
+}
+.docs-content dt + dd {
+  border: 1px solid var(--option-bg);
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
 }
 .docs-content ul {
   margin-top: .4rem;
