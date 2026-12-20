@@ -25,15 +25,29 @@ function toggleClass(elem, className) {
 	var root = document.documentElement;
 	var toggle = document.getElementById('theme-toggle');
 
+	var shapeExample = document.querySelector('object#svg[type="image/svg+xml"]');
+
+	function setShapeTheme() {
+		var svgDocument = shapeExample && shapeExample.contentDocument;
+		if (svgDocument && svgDocument.documentElement) {
+			svgDocument.documentElement.setAttribute('data-theme', root.getAttribute('data-theme'));
+		}
+	}
+
 	function setTheme(theme) {
 		root.setAttribute('data-theme', theme);
 		root.style.colorScheme = theme;
+		setShapeTheme();
 		if (toggle) {
 			var isDark = theme == 'dark';
 			toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
 			toggle.dataset.nextTheme = isDark ? 'light' : 'dark';
 			toggle.querySelector('span').textContent = isDark ? 'Light theme' : 'Dark theme';
 		}
+	}
+
+	if (shapeExample) {
+		shapeExample.addEventListener('load', setShapeTheme);
 	}
 
 	setTheme(root.getAttribute('data-theme') || 'light');

@@ -20,6 +20,8 @@
   --color-text-muted: #30485e;
   --color-heading: #142a3c;
   --color-heading-subtle: #354b60;
+  --color-danger: #b32630;
+  --color-example-shadow: #a3a3a3;
   --color-link: #0871ae;
   --color-link-hover: #004099;
   --color-navbar-bg: color-mix(in srgb, #004099 6%, var(--color-page));
@@ -69,6 +71,8 @@
   --color-heading: #eaf2fc;
   /* Accent and tint colors come from the dark wordmark SVG gradient stops. */
   --color-heading-subtle: #b2eafa;
+  --color-danger: #ff8a8a;
+  --color-example-shadow: #6c849e;
   --color-link: #1da5df;
   --color-link-hover: #45c3ed;
   --color-navbar-bg: color-mix(in srgb, #2d83dc 4%, var(--color-page));
@@ -214,6 +218,12 @@ blockquote {
 .heading-emphasis {
   font-weight: 700;
   color: var(--color-heading-subtle);
+}
+.text-danger {
+  color: var(--color-danger) !important;
+}
+.example-text-shadow {
+  text-shadow: 1px 1px var(--color-example-shadow);
 }
 #content {
   margin-top: 0;
@@ -963,6 +973,26 @@ dt:hover > .heading-anchor {
   width: 100%;
   margin-bottom: 0.5rem;
 }
+.docs-pagination .btn-outline-primary {
+  --pagination-button-color: var(--color-link);
+}
+.docs-pagination .btn-outline-secondary {
+  --pagination-button-color: var(--color-text-muted);
+}
+.docs-pagination .btn {
+  color: var(--pagination-button-color);
+  border-color: var(--pagination-button-color);
+}
+.docs-pagination .btn:not(:disabled):not(.disabled):is(:hover, :active, :focus-visible) {
+  color: var(--color-page);
+  background-color: var(--pagination-button-color);
+  border-color: var(--pagination-button-color);
+}
+.docs-pagination .btn:focus-visible {
+  outline: 2px solid var(--pagination-button-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
 @media (min-width: 768px) {
   .docs-pagination .btn {
     width: auto;
@@ -977,23 +1007,23 @@ dt:hover > .heading-anchor {
 }
 .badge-added {
   color: rgb(255, 255, 255);
-  background-color: rgb(56, 181, 93);
+  background-color: #23733d;
 }
 .badge-changed {
   color: rgb(255, 255, 255);
-  background-color: rgb(0, 129, 200);
+  background-color: #07699e;
 }
 .badge-fixed {
   color: rgb(255, 255, 255);
-  background-color: rgb(245, 136, 38);
+  background-color: #a6530c;
 }
 .badge-removed {
   color: rgb(255, 255, 255);
-  background-color: rgb(242, 37, 14);
+  background-color: #b52b1d;
 }
 .badge-release {
   color: rgb(255, 255, 255);
-  background-color: rgb(109, 103, 174);
+  background-color: #615aa0;
 }
 .release-notes .feature {
   padding-top: .5rem;
@@ -1102,8 +1132,8 @@ pre .chunk {
   float: left;
   width: 510px;
   height: 500px;
-  border: 1px solid #000;
-  background-color: #fff;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
 }
 #svg_code {
   font-family: Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
@@ -1128,6 +1158,10 @@ input[type=range][orient=vertical] {
 }
 input[type=range]::-moz-range-thumb {
   -moz-transform: scaleX(-1);
+}
+.shape-attribution {
+  clear: both;
+  padding-block-start: .75rem;
 }
 .arc_pos {
   position: relative;
@@ -1164,6 +1198,9 @@ table#quickjump td {
   flex-direction: column;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
+:root[data-theme="dark"] .error404 {
+  background-color: var(--color-surface);
+}
 .error404 h1 {
   font-size: 10rem;
   font-weight: 700;
@@ -1188,9 +1225,15 @@ table#quickjump td {
 
 /* Table formatting */
 
+.docs-content .table {
+  color: var(--color-text);
+}
+:root[data-theme="dark"] .docs-content .table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--color-surface-muted);
+}
 .table.lua-unicode-table th,
 .table.lua-unicode-table td {
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--color-border);
 }
 
 .docs-table table {
@@ -1202,5 +1245,5 @@ table#quickjump td {
   padding-bottom: 5px;
   padding-left: 5px;
   padding-right: 5px;
-  border: 1px solid black;
+  border: 1px solid var(--color-border);
 }
