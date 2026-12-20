@@ -25,22 +25,22 @@
 <%- partial('_partial/navigation') %>
 <div id="content">
     <div id="nav-button" class="docs-nav-button">
-      <div class="container site-container d-flex flex-row align-items-center">
+      <div class="site-container">
       <svg onclick="openNavMenu()" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       <a onclick="openNavMenu()">Open navigation</a>
   </div>
 </div>
 
-  <div class="container site-container">
-    <div class="row">
+  <div class="site-container">
+    <div class="docs-layout">
 
       <!-- Sidenav -->
-      <div id="menu" class="docs-nav col-12 col-lg-3">
+      <div id="menu" class="docs-nav">
         <%- partial('_partial/sidenav') %>
       </div>
 
       <!-- Content -->
-      <div class="docs-content col-12 col-lg-9">
+      <div class="docs-content">
         <h1 class="page-title"><%- page.title %></h1>
         <hr />
         <!-- Include content and Replace "!" in every url with correct path -->

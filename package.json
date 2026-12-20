@@ -14,7 +14,6 @@
     "clean": "hexo clean"
   },
   "dependencies": {
-    "bootstrap": "4.6.2",
     "ejs": "3.1.10",
     "hexo": "8.1.2",
     "hexo-renderer-ejs": "2.0.0",
