@@ -758,10 +758,10 @@ html:has(#image-preview[open]) {
 }
 
 /*
-** Example preview image
+** Documentation figures
 */
 
-.exampleprev {
+.docs-figure {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: .74rem;
   display: inline-block;
@@ -772,13 +772,13 @@ html:has(#image-preview[open]) {
   border-radius: 2px;
   background-color: var(--color-surface-alt);
 }
-.exampleprev.full-mobile {
+.docs-figure.full-mobile {
   width: 100%;
 }
-.exampleprev.float-left {
+.docs-figure.float-left {
   margin-right: 1.5rem;
 }
-.exampleprev.float-right {
+.docs-figure.float-right {
   margin-left: 1.5rem;
 }
 .illustrated {
@@ -805,7 +805,7 @@ html:has(#image-preview[open]) {
 .illustrated > div:first-child > :last-child {
   margin-bottom: 0;
 }
-.illustrated > .exampleprev {
+.illustrated > .docs-figure {
   margin: 0;
 }
 @media (min-width: 991px) {
@@ -816,20 +816,20 @@ html:has(#image-preview[open]) {
   .illustrated > div:first-child {
     flex: 1;
   }
-  .illustrated > .exampleprev {
+  .illustrated > .docs-figure {
     flex: none;
     max-width: 35%;
   }
 }
-.exampleprev * {
+.docs-figure * {
   margin: 0;
   padding: 0;
 }
-.exampleprev p {
+.docs-figure p {
   margin-top: .4rem;
   text-align: left;
 }
-.exampleprev img {
+.docs-figure img {
   line-height: 1;
   display: block;
   width: 100%;
@@ -839,25 +839,25 @@ html:has(#image-preview[open]) {
   border: 0;
   /*object-fit: contain; clip-path: inset(0 round 6px);*/
 }
-.center .exampleprev {
+.center .docs-figure {
   display: block;
   width: 70%;
   margin-right: auto;
   margin-left: auto;
 }
-.center .exampleprev img {
+.center .docs-figure img {
   max-width: 100%;
 }
 
 @media (min-width: 991px) {
-  .exampleprev,
-  .exampleprev.full-mobile {
+  .docs-figure,
+  .docs-figure.full-mobile {
     width: auto;
   }
-  .exampleprev.thumbnail {
+  .docs-figure.thumbnail {
     max-width: 33%;
   }
-  .exampleprev.float-right {
+  .docs-figure.float-right {
     max-width: min(28%, 16rem);
   }
 }
