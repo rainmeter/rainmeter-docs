@@ -211,6 +211,10 @@ blockquote {
   padding-top: .6rem;
   color: var(--color-heading-subtle);
 }
+.heading-emphasis {
+  font-weight: 700;
+  color: var(--color-heading-subtle);
+}
 #content {
   margin-top: 0;
   margin-bottom: 1rem;
