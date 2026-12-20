@@ -286,17 +286,15 @@ blockquote {
   text-shadow: 1px 1px var(--color-example-shadow);
 }
 #content {
-  margin-top: 0;
-  margin-bottom: 1rem;
   flex: 1;
 }
 .symbol {
   font-size: 140%;
   font-family: Arial, sans-serif;
 }
-@media (min-width: 991px) {
+@media (width < 991px) {
   #content.error404 {
-    margin-bottom: 0;
+    margin-bottom: 1rem;
   }
 }
 
@@ -422,24 +420,23 @@ blockquote {
 } */
 
 #content.docs-landing {
-  margin-block-end: 0;
   /* The card border starts above the visible text of a page title. */
-  padding-block: 8px 80px;
+  padding-block: 8px;
 }
 #content.docs-landing > .site-container,
 #nav-button + .site-container {
-  padding-block-start: 48px;
+  padding-block: 48px;
 }
 @media (max-width: 1000px) {
   #content.docs-landing > .site-container,
   #nav-button + .site-container {
-    padding-block-start: 40px;
+    padding-block: 40px;
   }
 }
 @media (max-width: 700px) {
   #content.docs-landing > .site-container,
   #nav-button + .site-container {
-    padding-block-start: 28px;
+    padding-block: 28px;
   }
 }
 
@@ -988,7 +985,6 @@ pre code {
 .docs-layout > .docs-content {
   /* Let short articles end before the sidebar does. */
   align-self: start;
-  margin-bottom: 1rem;
   margin-inline-end: 15px;
   --article-padding: clamp(20px, 3vw, 32px);
   padding: var(--article-padding);
