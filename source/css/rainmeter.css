@@ -312,6 +312,25 @@ blockquote {
 }
 
 /* Alert Box */
+/*! Thumbtack and bomb icons adapted from Font Awesome Free 6.7.2
+ * Copyright 2024 Fonticons, Inc. https://fontawesome.com/
+ * CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ */
+.fa-thumbtack, .fa-bomb {
+  display: inline-block;
+  height: 1em;
+  width: 1em;
+  margin-inline: .25rem;
+  vertical-align: -.125em;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+.fa-thumbtack {
+  width: .75em;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath transform='translate(0 448) scale(1 -1)' d='M32 416Q32 430 41 439Q50 448 64 448H320Q334 448 343 439Q352 430 352 416Q352 402 343 393Q334 384 320 384H291L302 236Q359 205 381 141L382 138Q387 123 378 109Q368 96 352 96H32Q16 96 6 109Q-3 123 2 138L3 141Q25 205 82 236L94 384H64Q50 384 41 393Q32 402 32 416ZM160 64H224H160H224V-32Q224 -46 215 -55Q206 -64 192 -64Q178 -64 169 -55Q160 -46 160 -32V64Z'/%3E%3C/svg%3E");
+}
+.fa-bomb {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath transform='translate(0 448) scale(1 -1)' d='M459 396 443 441 459 396 443 441Q439 448 432 448Q425 448 422 441L405 396L359 379Q352 376 352 368Q352 361 359 358L405 341L422 296Q425 289 432 288Q440 289 443 296L459 341L505 358Q511 361 512 368Q511 376 505 379L459 396ZM327 343Q317 352 304 352Q291 352 281 343L279 340Q245 352 208 352Q120 350 61 291Q2 232 0 144Q2 56 61 -3Q120 -62 208 -64Q296 -62 355 -3Q414 56 416 144Q416 181 404 214L407 217Q416 227 416 240Q416 253 407 263L327 343ZM200 256Q156 255 126 226Q97 196 96 152V144Q95 129 80 128Q65 129 64 144V152Q65 210 104 248Q142 287 200 288H208Q223 287 224 272Q223 257 208 256H200Z'/%3E%3C/svg%3E");
+}
 .alert {
   margin-bottom: 1rem;
   border: 1px solid;
