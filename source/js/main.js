@@ -192,3 +192,33 @@ document.querySelectorAll('.highlight').forEach((block) => {
 	actions.appendChild(copy);
 	block.prepend(actions);
 });
+
+// Keep ordinary image links usable without modal dialog support.
+const preview = document.getElementById('image-preview');
+if (preview && preview.showModal) {
+	const image = preview.querySelector('img');
+	document.querySelectorAll('a[data-fancybox]').forEach((link) => {
+		link.addEventListener('click', (event) => {
+			if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+				event.metaKey || event.shiftKey || event.altKey) {
+				return;
+			}
+			event.preventDefault();
+			image.alt = link.querySelector('img')?.alt || link.textContent.trim();
+			image.src = link.href;
+			preview.showModal();
+		});
+	});
+
+	preview.addEventListener('click', (event) => {
+		if (event.target === image) {
+			preview.classList.toggle('zoomed');
+		} else {
+			preview.close();
+		}
+	});
+	preview.addEventListener('close', () => {
+		preview.classList.remove('zoomed');
+		image.removeAttribute('src');
+	});
+}

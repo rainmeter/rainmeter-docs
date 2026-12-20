@@ -660,19 +660,13 @@ blockquote {
   opacity: 1;
 }
 .docs-nav-button {
-  position: absolute;
+  position: sticky;
+  top: env(safe-area-inset-top);
   z-index: 4;
   display: block;
   width: 100%;
   background-color: var(--color-surface-alt);
   box-shadow: 0 2px 3px 0 rgba(0, 0, 0, .1);
-}
-.docs-nav-button.sticky {
-  position: fixed;
-  top: env(safe-area-inset-top);
-  left: env(safe-area-inset-left);
-  right: env(safe-area-inset-right);
-  width: auto;
 }
 .docs-nav-button svg {
   display: block;
@@ -695,9 +689,43 @@ blockquote {
   .docs-nav-button, .docs-nav .closeButton {
     display: none;
   }
-  .docs-content {
-    margin-top: 0;
-  }
+}
+
+html:has(#image-preview[open]) {
+  overflow: hidden;
+}
+#image-preview {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 90vh;
+}
+#image-preview::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+#image-preview img {
+  display: block;
+  max-width: 95vw;
+  max-height: 90vh;
+  cursor: zoom-in;
+}
+#image-preview.zoomed img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+#image-preview button {
+  position: fixed;
+  top: max(.5rem, env(safe-area-inset-top));
+  right: max(.5rem, env(safe-area-inset-right));
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 75%);
+  color: white;
+  font-size: 1.75rem;
 }
 
 /*
@@ -867,7 +895,7 @@ pre code {
 .docs-layout > .docs-content {
   /* Let short articles end before the sidebar does. */
   align-self: start;
-  margin-block: 3.5rem 1rem;
+  margin-bottom: 1rem;
   margin-inline-end: 15px;
   --article-padding: clamp(20px, 3vw, 32px);
   padding: var(--article-padding);
@@ -881,11 +909,6 @@ pre code {
 }
 .docs-content > .page-title {
   margin-top: 0;
-}
-@media (min-width: 991px) {
-  .docs-layout > .docs-content {
-    margin-top: 0;
-  }
 }
 :root[data-theme="dark"] hr {
   border-top-color: rgb(234 242 252 / 9%);
