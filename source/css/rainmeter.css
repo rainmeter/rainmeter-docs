@@ -1272,35 +1272,52 @@ dt:hover > .heading-anchor {
 
 .badge {
   display: inline-block;
-  padding: .25em .4em;
-  border-radius: .25rem;
-  font-weight: 700;
-  line-height: 1;
-  color: white;
+  padding: 3px 7px;
+  border-radius: 2px;
+  font-size: .6rem;
+  line-height: 1.5;
+  background: #183a51;
+  color: #b5e6f5;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent);
   text-align: center;
   white-space: nowrap;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 12px;
 }
 .badge-added {
-  color: rgb(255, 255, 255);
-  background-color: #23733d;
-}
-.badge-changed {
-  color: rgb(255, 255, 255);
-  background-color: #07699e;
+  background: #153d38;
+  color: #9bdfc4;
 }
 .badge-fixed {
-  color: rgb(255, 255, 255);
-  background-color: #a6530c;
+  background: #443725;
+  color: #f0d09b;
 }
 .badge-removed {
-  color: rgb(255, 255, 255);
-  background-color: #b52b1d;
+  background: #4a2733;
+  color: #ffbdc8;
 }
 .badge-release {
-  color: rgb(255, 255, 255);
-  background-color: #615aa0;
+  background: #343252;
+  color: #d3cbff;
+}
+:root:not([data-theme="dark"]) .badge {
+  background: #d7effb;
+  color: #145577;
+}
+:root:not([data-theme="dark"]) .badge-added {
+  background: #d5f3e6;
+  color: #156046;
+}
+:root:not([data-theme="dark"]) .badge-fixed {
+  background: #ffedcf;
+  color: #79500c;
+}
+:root:not([data-theme="dark"]) .badge-removed {
+  background: #ffe1e7;
+  color: #912b43;
+}
+:root:not([data-theme="dark"]) .badge-release {
+  background: #eae5ff;
+  color: #51418d;
 }
 .release-notes .feature {
   padding-top: .5rem;
