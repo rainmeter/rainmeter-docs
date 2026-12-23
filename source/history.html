@@ -9,6 +9,22 @@ title: 'Version History'
 <h2 id="5.0">Rainmeter 5.0</h2><hr />
 <p>See <a href="https://www.rainmeter.net/changes-5.0/">what’s new in Rainmeter 5.0</a> for the full list of changes since 4.5.</p>
 
+<h3 id="r5423">December 24, 2026 - 5.0.2 Release - Revision 5423</h3>
+<ul>
+	<li><span class="badge badge-fixed">Fixed</span><b>Bitmap meter:</b> Prevented the bitmap from disappearing at the measure's maximum value when <code>BitmapZeroFrame=0</code>.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin positioning:</b> Prevented oversized skins from moving unexpectedly at the end of a drag when <code>KeepOnScreen=0</code>.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin positioning:</b> Restored skins to their configured positions when a disconnected monitor is reconnected.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Theme:</b> Skin Installer and Skin Packager both now correctly launch with the interface theme selected in Manage.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Theme:</b> Refreshed the title bar after switching themes.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>RunCommand measure:</b> Fixed a handle leak.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>RunCommand measure:</b> Prevented reading past the command string when writing to standard input.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Lua scripting:</b> Fixed <code>WriteTextFile()</code> to write UTF-16 when that encoding is requested.</li>
+	<li><span class="badge badge-changed">Changed</span><b>Lua scripting:</b> <code>dofile()</code> can be called at the top level while the script is first being loaded.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Lua scripting:</b> Prevented errors in files loaded through <code>dofile()</code> from disrupting subsequent script execution.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Lua scripting:</b> Released Lua resources when a script fails to load.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Lua scripting:</b> Prevented Lua error messages from appearing corrupted in the log.</li>
+</ul>
+
 <h3 id="r5402">December 20, 2026 - 5.0.1 Release - Revision 5402</h3>
 <ul>
 	<li><span class="badge badge-fixed">Fixed</span><b>Containers:</b> Selecting a skin that uses <code>Container</code> could cause the skin to stop drawing correctly.</li>
@@ -16,7 +32,6 @@ title: 'Version History'
 	<li><span class="badge badge-fixed">Fixed</span><b>Skin menu:</b> Choosing Refresh from a skin menu opened by a plugin using <code>!SkinMenu</code> could cause Rainmeter to crash.</li>
 	<li><span class="badge badge-changed">Changed</span><b>Manage:</b> Starting Rainmeter when it is already running no longer opens the Manage window.</li>
 	<li><span class="badge badge-changed">Changed</span><b>Installer:</b> If your version of Windows does not support Rainmeter 5.0, the installer now offers to open the download page for Rainmeter 4.5.</li>
-	<li><span class="badge badge-changed">Changed</span><b>Translations:</b> Updated the Finnish, French and Italian translations and corrected menu labels, layout descriptions and installer messages in several languages.</li>
 </ul>
 
 <h3 id="r5385">December 16, 2026 - 5.0.0 Release - Revision 5385</h3>
