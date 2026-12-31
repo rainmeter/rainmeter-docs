@@ -9,9 +9,22 @@ title: 'Version History'
 <h2 id="5.0">Rainmeter 5.0</h2><hr />
 <p>See <a href="https://www.rainmeter.net/changes-5.0/">what’s new in Rainmeter 5.0</a> for the full list of changes since 4.5.</p>
 
-<h3 id="r5431">December 29, 2026 - 5.0.4 Release - Revision 5431</h3>
+<h3 id="r5450">January 1, 2027 - 5.0.4 Release - Revision 5450</h3>
 <ul>
-	<li><span class="badge badge-fixed">Fixed</span><b>Skin rendering:</b> Skins now update and redraw while you preview the desktop with Windows Peek.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin rendering:</b> Fixed skins appearing frozen when previewing the desktop with Windows Peek.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin rendering:</b> Fixed <code>DynamicWindowSize=1</code> updates when the skin is not visible on screen.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Skin sizing:</b> Corrected skin zoom rounding when the Windows DPI compatibility override is enabled.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Graphics memory:</b> Fixed a memory leak on some systems when loading new images or when resizing skins or containers.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>SVG meter:</b> With <code>DynamicVariables=1</code>, the meter now reloads SVG files when they change.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>User interface:</b> Fixed an issue that could cause a dialog’s taskbar icon to disappear.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Measures:</b> Restored automatic maximum tracking and default maximums for plugins that were converted to measures in 5.0 including PerfMon, Ping, and UsageMonitor. This fixes graphs being capped at 1 when <code>MaxValue</code> was not provided.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>PerfMon measure:</b> Fixed handling of failed reads and counter resets to avoid spikes that throw off the graph scale.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Ping and RunCommand measures:</b> Fixed value when averaging is enabled or the measure is disabled.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>ActionTimer measure:</b> Fixed handling of zero and negative waits so they can no longer cause an unexpectedly long delay.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>InputText measure:</b> Fixed commands triggered between prompts or by dismissal actions affecting the active batch.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>InputText measure:</b> Fixed handling of empty <code>DefaultValue</code> in a batch command now.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>iTunes measure:</b> Fixed outdated cover art in some cases.</li>
+	<li><span class="badge badge-fixed">Fixed</span><b>Installer:</b> The installer now refreshes Windows icons after an upgrade so shortcuts show the new Rainmeter icon.</li>
 </ul>
 
 <h3 id="r5430">December 28, 2026 - 5.0.3 Release - Revision 5430</h3>
